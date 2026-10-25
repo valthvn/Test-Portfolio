@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070707" />
+    <meta
+      name="description"
+      content="Le Dépôt profond — archive monumentale navigable des projets de valthvn."
+    />
+    <title>Le Dépôt profond</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas
+        id="scene"
+        tabindex="0"
+        aria-label="Vue 3D navigable du Dépôt profond. Cliquer pour verrouiller la souris, ZQSD, WASD ou flèches pour marcher, souris pour regarder, viser puis cliquer pour ouvrir un monolithe. Échap libère la souris. Maj pour courir, Tab puis E pour sélectionner au clavier, T pour l'index texte."
+      ></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="crosshair" hidden aria-hidden="true"></div>
+      <button id="btn-explore" hidden type="button">Cliquer pour explorer <span>Échap pour libérer la souris</span></button>
+
+      <header id="hud">
+        <button id="btn-text" type="button">Texte</button>
+        <button id="btn-sound" type="button" aria-pressed="false">Son</button>
+      </header>
+
+      <div id="hint">
+        ZQSD / WASD / flèches · souris pour regarder · viser et cliquer · Maj courir · Échap souris libre · T index
+      </div>
+
+      <div id="proximity-labels" aria-hidden="true"></div>
+
+      <div id="fragment-label" hidden aria-live="polite" aria-label="Fragment sélectionné"></div>
+
+      <div id="touch-joystick" hidden aria-hidden="true">
+        <div id="touch-knob"></div>
+      </div>
+
+      <div id="loading" role="status">Ouverture de l'archive…</div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <section id="webgl-fallback" hidden>
+        <h1>Le Dépôt profond</h1>
+        <p id="fallback-message">
+          Cette machine ne peut pas afficher la vue 3D. L'index complet reste accessible.
+        </p>
+        <button id="btn-fallback-text" type="button">Ouvrir l'index texte</button>
+      </section>
+
+      <div id="text-mode" hidden role="dialog" aria-modal="true" aria-labelledby="text-mode-title">
+        <div class="sheet">
+          <header class="sheet-head">
+            <div>
+              <p class="kicker">Index du dépôt</p>
+              <h1 id="text-mode-title">Index des projets</h1>
+            </div>
+            <button id="text-close" type="button">Fermer</button>
+          </header>
+          <p class="sheet-intro" id="text-intro"></p>
+          <div id="text-list"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

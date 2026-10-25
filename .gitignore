@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.commandcode/
+*.log
+.env
+.env.*
+evidence/shot.json
+evidence/debug-*.png
+evidence/*-dispatch.json
+tools/depot-kit.blend
+checkpoints/
+.vercel/
+publication/
+*.exe
